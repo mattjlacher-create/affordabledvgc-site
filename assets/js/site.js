@@ -7,9 +7,6 @@
   root.classList.remove("no-js");
   root.classList.add("js");
 
-  var PHONE_DISPLAY = "(732) 966-6914";
-  var PHONE_TEL = "tel:+17329666914";
-
   /* ---------- Mobile nav ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -112,6 +109,11 @@
   });
 
   /* ---------- Lead form ---------- */
+  window.addEventListener("pageshow", function () {
+    document.querySelectorAll('[data-lead-form] input[data-name="service"]').forEach(function (b) {
+      b.setAttribute("name", "service");
+    });
+  });
   document.querySelectorAll("[data-lead-form]").forEach(function (form) {
     var status = form.querySelector(".form-status");
     var phone = form.querySelector('input[type="tel"]');
@@ -191,14 +193,25 @@
       var hp = form.querySelector(".hp input");
       if (hp && hp.value) { e.preventDefault(); return; }
 
-      // TODO(form backend): remove this block once the form has a real action/endpoint.
-      var action = form.getAttribute("action") || "";
-      if (!action || action.indexOf("TODO") !== -1) {
-        e.preventDefault();
-        if (status) {
-          status.innerHTML = "Thanks! Online requests are being set up. For the fastest response, please call or text us at " +
-            '<a href="' + PHONE_TEL + '">' + PHONE_DISPLAY + "</a>.";
+      // Valid: let the browser submit normally to the form's action (FormSubmit).
+      // Combine ticked services into one "service" field so every choice arrives,
+      // not just the last checkbox with that name.
+      var boxes = form.querySelectorAll('input[type="checkbox"][name="service"]');
+      if (boxes.length) {
+        var picked = [];
+        boxes.forEach(function (b) {
+          if (b.checked) picked.push(b.value);
+          b.setAttribute("data-name", "service");
+          b.removeAttribute("name");
+        });
+        var combined = form.querySelector('input[type="hidden"][name="service"]');
+        if (!combined) {
+          combined = document.createElement("input");
+          combined.type = "hidden";
+          combined.name = "service";
+          form.appendChild(combined);
         }
+        combined.value = picked.join(", ");
       }
     });
   });
