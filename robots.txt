@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /_reference/
+Disallow: /thank-you/
 
 Sitemap: https://www.affordabledvgc.com/sitemap.xml
