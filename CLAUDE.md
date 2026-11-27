@@ -25,3 +25,18 @@ Build `index.html`, `assets/css/site.css`, `assets/js/site.js` as the foundation
 Same slugs as the live site, each as `/slug/index.html`: /about, /contact, /dryer-vent-services, /dryer-vent-products, /gutter-cleaning, /gutter-products, /gallery, /reviews, /frequently-asked-questions, /request-callback-form, /service-areas, /thank-you. Then a /gutter-guards page and town pages (Toms River, Freehold, Brick, Middletown first) per `_reference/seo/`.
 
 `_reference/` is source material only. Never link to it from the site.
+
+## Render headers (set in the Render dashboard, not in code)
+No `render.yaml` / Blueprint: the owner sets these under the static site's **Headers** settings. Do not add a render.yaml.
+| Path | Header | Value |
+|---|---|---|
+| `/assets/*` | `Cache-Control` | `public, max-age=2592000` (30 days; filenames aren't hashed, so not `immutable`) |
+| `/*.html` and `/` page routes | `Cache-Control` | keep short, e.g. `public, max-age=0, must-revalidate` (Render default) |
+| `/*` | `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `/*` | `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
+After changing a file under `/assets/` that browsers may have cached, rename it (or add a `?v=` query) so visitors don't get the old copy for 30 days.
+
+## Town pages (Part D)
+- Live: 15 Phase 1 pages at `/service-areas/<slug>/` (Toms River, Brick, Jackson, Lakewood, Berkeley, Manchester, Lacey, Stafford/Manahawkin, Barnegat, Point Pleasant, Howell, Freehold Township, Middletown, Manalapan, Marlboro). Phase 2/3 towns appear as plain text in the `/service-areas/` directory until built; link them there, in nearby-town chips and in sitemap.xml when they go live.
+- Each page: unique hand-written copy (no swapped-name templates, no invented jobs, reviews or stats), BreadcrumbList + Service + FAQPage JSON-LD (FAQ schema text must equal the visible text), the shared LocalBusiness block (same `@id`), and a `<!-- NICK: ... -->` placeholder for real local photos/reviews.
+- Fonts are self-hosted in `/assets/fonts/` with metric-matched fallback faces in site.css; keep the inline `no-js`→`js` script in `<head>` (it prevents the mobile-nav layout shift).
