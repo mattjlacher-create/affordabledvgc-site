@@ -127,6 +127,10 @@
     var status = form.querySelector(".form-status");
     var pageField = form.querySelector("[data-page-field]");
     if (pageField) pageField.value = pageLabel;
+    // Time-trap for the lead Worker: when the form loaded (ms). The inline script next to the
+    // field normally sets it already; this covers the case where that script didn't run.
+    var tsField = form.querySelector('input[name="_ts"]');
+    if (tsField && !tsField.value) tsField.value = String(Date.now());
     var phone = form.querySelector('input[type="tel"]');
 
     // Light (xxx) xxx-xxxx formatting as the visitor types.

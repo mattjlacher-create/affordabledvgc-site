@@ -15,7 +15,7 @@ Match `_reference/design/option1.png` (Option 1 = top-left of `_reference/design
 
 ## Phase 1 (this session): homepage + shared design system
 Build `index.html`, `assets/css/site.css`, `assets/js/site.js` as the foundation every other page will reuse. Below the hero, use the section order and copy from `_reference/v3-preview/index.html` and `_reference/content/home.md` (owner's wording), restyled to Option 1: services (dryer vent first, then gutters), why us / trust, before-after photos, reviews, service-area teaser, FAQ teaser, lead form, footer.
-- Lead form is top priority: name, phone, email, service tap-buttons, Town/ZIP, message. Leave the form `action` as a clearly marked TODO (backend chosen later).
+- Lead form is top priority: name, phone, email, service tap-buttons, Town/ZIP, message. Forms POST to the lead Worker (see "Lead form endpoint" below); secrets live in wrangler; see `/worker/README.md`.
 - Mobile bottom bar: Call, Text Us (sms:+17329666914), Free Quote.
 - Use the real photos in `assets/img/` (Hero.jpg, van/truck, before/after). Don't use stock-looking placeholders when a real photo fits.
 - SEO: keep title/meta description/H1 intent from the current site (see the head of `_reference/v3-preview/index.html`), canonical https://www.affordabledvgc.com/, LocalBusiness JSON-LD. Add `<meta name="robots" content="noindex">` for now (preview until launch).
@@ -40,3 +40,9 @@ After changing a file under `/assets/` that browsers may have cached, rename it 
 - Live: 15 Phase 1 pages at `/service-areas/<slug>/` (Toms River, Brick, Jackson, Lakewood, Berkeley, Manchester, Lacey, Stafford/Manahawkin, Barnegat, Point Pleasant, Howell, Freehold Township, Middletown, Manalapan, Marlboro). Phase 2/3 towns appear as plain text in the `/service-areas/` directory until built; link them there, in nearby-town chips and in sitemap.xml when they go live.
 - Each page: unique hand-written copy (no swapped-name templates, no invented jobs, reviews or stats), BreadcrumbList + Service + FAQPage JSON-LD (FAQ schema text must equal the visible text), the shared LocalBusiness block (same `@id`), and a `<!-- NICK: ... -->` placeholder for real local photos/reviews.
 - Fonts are self-hosted in `/assets/fonts/` with metric-matched fallback faces in site.css; keep the inline `no-js`→`js` script in `<head>` (it prevents the mobile-nav layout shift).
+
+## Lead form endpoint
+`LEAD_FORM_ENDPOINT = https://adv-leads.mattjlacher.workers.dev/`
+- Cloudflare Worker in `/worker/` (workers.dev subdomain `mattjlacher`, no zone/route). Emails the lead via Resend, pushes ntfy, falls back to FormSubmit, 303s to `/thank-you/`. Secrets (`RESEND_API_KEY`, `NTFY_TOPIC`) are set with `wrangler secret put`, never in git. See `/worker/README.md`.
+- Cutover status: forms still use `action="https://formsubmit.co/affordabledvgc@gmail.com"` until the operator confirms the Worker is deployed with secrets; then switch all 29 `action`s to `LEAD_FORM_ENDPOINT`.
+- Every form has a hidden `_ts` (load time in ms) set by an inline script beside it and by site.js; the Worker drops sub-3-second submits. Keep field names (`Name`, `Phone`, lowercase `email`, `Address/Town`, `Service Needed`, `Message`, `Page`, `_subject`, `_next`, `_honey`, `_ts`) as they are: the Worker reads them.
