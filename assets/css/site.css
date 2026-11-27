@@ -824,3 +824,17 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 }
 .link-grid a:hover { border-color: var(--orange); color: var(--burnt); }
 .link-grid .icon { color: var(--orange-deep); }
+
+/* ---------- Next steps / info split (contact, callback) ---------- */
+.info-split { display: grid; gap: clamp(28px, 4vw, 56px); }
+@media (min-width: 960px) { .info-split { grid-template-columns: 7fr 5fr; align-items: start; } }
+.next-steps { list-style: none; counter-reset: step; display: grid; gap: 14px; padding: 0; margin: 1.2em 0 0; }
+.next-steps li { counter-increment: step; position: relative; padding: 18px 18px 18px 66px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.next-steps li::before {
+  content: counter(step); position: absolute; left: 18px; top: 16px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--orange); color: var(--black); font-family: var(--font-head); font-weight: 800; font-size: 1.1rem;
+}
+.next-steps h3 { font-size: 1.2rem; margin: 0 0 .25em; }
+.next-steps p { margin: 0; color: var(--text-muted); }
+.info-aside h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
+.info-aside .link-grid { grid-template-columns: 1fr; margin-top: 14px; }
