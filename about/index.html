@@ -34,7 +34,6 @@
   <!-- NAP DECISION PENDING: Google Business Profile, Yelp, Nextdoor and Yext list the business as
        "Affordable Dryer Vent & Gutter Cleaning" with a Toms River street address. Visible branding and the
        JSON-LD name stay as-is until the owner decides; no streetAddress until told. -->
-  <!-- TODO(sameAs): add "sameAs": [Google Business Profile URL, Yelp URL, Facebook URL] once the owner supplies the real profile links. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,6 +46,7 @@
     "image": "https://www.affordabledvgc.com/assets/img/social-share-1200x630.jpg",
     "telephone": "+1-732-966-6914",
     "email": "affordabledvgc@gmail.com",
+    "hasMap": "https://www.google.com/maps?cid=17435651048950759334",
     "description": "Family-owned dryer vent cleaning, dryer vent installs, re-routes and repairs, bird nest removal, gutter cleaning, gutter installation and gutter guards in Ocean and Monmouth County, NJ.",
     "address": {
       "@type": "PostalAddress",
@@ -144,19 +144,38 @@
       {"@type": "City", "name": "Loch Arbour", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}}
     ],
     "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "08:00",
-        "closes": "20:00"
-      }
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "16:00"}
     ],
     "hasCredential": {
       "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "CSIA Certified Dryer Exhaust Technician"
+      "credentialCategory": "CSIA Certified Dryer Exhaust Technician",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Chimney Safety Institute of America",
+        "url": "https://www.csia.org/"
+      },
+      "url": "https://web.csia.org/CSIA-Certified/Nicholas-Petito-18812"
     },
     "identifier": "NJ LIC# 13VH1031470",
-    "knowsAbout": ["Dryer vent cleaning", "Dryer vent installation", "Dryer vent re-routes", "Bird nest removal", "Gutter cleaning", "Gutter installation", "Gutter guards"]
+    "founder": {
+      "@type": "Person",
+      "name": "Nicholas Petito",
+      "jobTitle": "Founder and Owner",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "CSIA Certified Dryer Exhaust Technician",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Chimney Safety Institute of America",
+          "url": "https://www.csia.org/"
+        },
+        "url": "https://web.csia.org/CSIA-Certified/Nicholas-Petito-18812"
+      },
+      "sameAs": ["https://web.csia.org/CSIA-Certified/Nicholas-Petito-18812"]
+    },
+    "knowsAbout": ["Dryer vent cleaning", "Dryer vent installation", "Dryer vent re-routes", "Bird nest removal", "Gutter cleaning", "Gutter installation", "Gutter guards"],
+    "sameAs": ["https://www.google.com/maps?cid=17435651048950759334", "https://www.facebook.com/AffordableDVGC/", "https://www.yelp.com/biz/affordable-dryer-vent-and-gutter-cleaning-toms-river", "https://nextdoor.com/pages/affordable-dryer-vent-gutter-cleaning-llc-toms-river-nj/", "https://web.csia.org/CSIA-Certified/Nicholas-Petito-18812", "https://www.angi.com/companylist/us/nj/toms-river/affordable-dryer-vent-and-gutter-cleaning-reviews-9376150.htm"]
   }
   </script>
   <script type="application/ld+json">
@@ -274,7 +293,7 @@
         <p><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg> Competitive Pricing</p>
         <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Free Consultations and Estimates</p>
         <p><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> Family-Owned &amp; Operated</p>
-        <p><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Open Mon &ndash; Sun, 8am &ndash; 8pm</p>
+        <p><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Mon&ndash;Fri 8am&ndash;6pm, Sat&ndash;Sun 9am&ndash;4pm</p>
       </div>
     </section>
 
@@ -357,7 +376,7 @@
           <div class="fact"><h3>Services</h3><ul><li>Dryer Vent Installation and Cleaning</li><li>Gutter Installation, Cleaning, and Repair</li></ul></div>
           <div class="fact"><h3>Specialties</h3><ul><li>Dryer Vent Cleaning</li><li>Dryer Vent Installs</li><li>Dryer Vent Installation Rerouting</li><li>Gutter Cleaning</li><li>Gutter Guards</li><li>Gutter Installation</li><li>Gutter Repair</li></ul></div>
           <div class="fact"><h3>Products</h3><ul><li>Gutter Guards</li></ul><h3 style="margin-top:1em">Brands</h3><ul><li>Innovate</li><li>SHURflo</li></ul></div>
-          <div class="fact"><h3>Business Hours</h3><p>Mon &ndash; Sun<br>8:00 am &ndash; 8:00 pm</p><h3 style="margin-top:1em">Languages</h3><p>English</p></div>
+          <div class="fact"><h3>Business Hours</h3><p>Mon &ndash; Fri: 8:00 am &ndash; 6:00 pm<br>Sat &ndash; Sun: 9:00 am &ndash; 4:00 pm<br>Closed major holidays</p><h3 style="margin-top:1em">Languages</h3><p>English</p></div>
           <div class="fact"><h3>Payment Types</h3><ul><li>American Express</li><li>Cash</li><li>Check</li><li>Discover</li><li>MasterCard</li><li>Visa</li></ul></div>
         </div>
       </div>
@@ -369,7 +388,7 @@
         <div class="quote-copy">
           <p class="eyebrow">Free Consultation &amp; Estimate</p>
           <h2 id="quote-title">Get Your Free Consultation and <span class="accent">Estimate Today!</span></h2>
-          <p>Tell us what you need and we&rsquo;ll get back to you. Prefer to talk? Call or text us any day, 8am &ndash; 8pm.</p>
+          <p>Tell us what you need and we&rsquo;ll get back to you. Prefer to talk? Call or text us 7 days a week: Mon&ndash;Fri 8am&ndash;6pm, Sat&ndash;Sun 9am&ndash;4pm.</p>
           <ul class="quote-contact">
             <li><a href="tel:+17329666914"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> (732) 966-6914</a></li>
             <li><a href="sms:+17329666914"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Text Us</a></li>
@@ -449,6 +468,11 @@
           <img src="/assets/img/web/logo-certified-badge-250.webp" srcset="/assets/img/web/logo-certified-badge-120.webp 120w, /assets/img/web/logo-certified-badge-250.webp 250w" sizes="(max-width: 359px) 16vw, (max-width: 699px) 11vw, (max-width: 1099px) 7vw, 56px" width="250" height="251" loading="lazy" alt="CSIA Certified Dryer Exhaust Technician">
           <p>NJ LIC# 13VH1031470</p>
         </div>
+        <ul class="footer-social" aria-label="Find us online">
+          <li><a href="https://www.google.com/maps?cid=17435651048950759334" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Find us on Google</a></li>
+          <li><a href="https://www.facebook.com/AffordableDVGC/" target="_blank" rel="noopener"><span class="footer-social-mark" aria-hidden="true">f</span> Facebook</a></li>
+          <li><a href="https://www.yelp.com/biz/affordable-dryer-vent-and-gutter-cleaning-toms-river" target="_blank" rel="noopener"><span class="footer-social-mark" aria-hidden="true">y</span> Yelp</a></li>
+        </ul>
       </div>
       <nav class="footer-col" aria-label="Footer">
         <h2>Explore</h2>
@@ -470,7 +494,7 @@
         <h2>Serving</h2>
         <p>Ocean County, NJ<br>Monmouth County, NJ<br>and surrounding areas</p>
         <h2>Hours</h2>
-        <p>Mon &ndash; Sun<br>8:00 am &ndash; 8:00 pm</p>
+        <p>Mon &ndash; Fri: 8:00 am &ndash; 6:00 pm<br>Sat &ndash; Sun: 9:00 am &ndash; 4:00 pm<br>Closed major holidays</p>
       </div>
       <div class="footer-col">
         <h2>Contact Us</h2>
