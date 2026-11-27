@@ -254,6 +254,7 @@ h3 { font-size: 1.45rem; }
   text-shadow: 0 4px 24px rgba(0, 0, 0, .45);
 }
 .hero-title span { display: block; }
+.hero-title .hero-title-loc { font-size: .4em; line-height: 1.15; letter-spacing: 0; color: #fff; margin-top: .45em; }
 .hero-sub { font-size: clamp(1.1rem, 2.2vw, 1.35rem); color: #e6e6ea; max-width: 34ch; margin-bottom: 1.4em; }
 
 .trust-row {
@@ -642,6 +643,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .hero-page .hero-media img { height: clamp(220px, 52vw, 360px); object-position: var(--hero-pos, 50% 50%); }
 .hero-page .hero-title { font-size: clamp(2.4rem, 7.4vw, 4.4rem); line-height: .95; }
 .hero-page .hero-title span { display: inline; }
+.hero-page .hero-title.is-long { font-size: clamp(2rem, 5.6vw, 3.4rem); line-height: 1; }
 .hero-page .hero-sub { max-width: 46ch; }
 @media (min-width: 900px) {
   .hero-page { min-height: clamp(460px, 40vw, 560px); }
