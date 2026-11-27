@@ -1,7 +1,7 @@
 # Lead intake Worker for affordabledvgc.com. workers.dev only: no zone, no routes.
 # Production URL: https://adv-leads.mattjlacher.workers.dev/
 # Secrets (set with `npx wrangler secret put …`, never in this file or git):
-#   RESEND_API_KEY, NTFY_TOPIC
+#   RESEND_API_KEY
 name = "adv-leads"
 main = "src/index.js"
 compatibility_date = "2025-06-01"

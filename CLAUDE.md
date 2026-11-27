@@ -43,6 +43,6 @@ After changing a file under `/assets/` that browsers may have cached, rename it 
 
 ## Lead form endpoint
 `LEAD_FORM_ENDPOINT = https://adv-leads.mattjlacher.workers.dev/`
-- Cloudflare Worker in `/worker/` (workers.dev subdomain `mattjlacher`, no zone/route). Emails the lead via Resend, pushes ntfy, falls back to FormSubmit, 303s to `/thank-you/`. Secrets (`RESEND_API_KEY`, `NTFY_TOPIC`) are set with `wrangler secret put`, never in git. See `/worker/README.md`.
+- Cloudflare Worker in `/worker/` (workers.dev subdomain `mattjlacher`, no zone/route). Emails the lead via Resend, falls back to FormSubmit, 303s to `/thank-you/`. The one secret (`RESEND_API_KEY`) is set with `wrangler secret put`, never in git. See `/worker/README.md`.
 - Cutover status: forms still use `action="https://formsubmit.co/affordabledvgc@gmail.com"` until the operator confirms the Worker is deployed with secrets; then switch all 29 `action`s to `LEAD_FORM_ENDPOINT`.
 - Every form has a hidden `_ts` (load time in ms) set by an inline script beside it and by site.js; the Worker drops sub-3-second submits. Keep field names (`Name`, `Phone`, lowercase `email`, `Address/Town`, `Service Needed`, `Message`, `Page`, `_subject`, `_next`, `_honey`, `_ts`) as they are: the Worker reads them.

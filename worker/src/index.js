@@ -2,11 +2,10 @@
  * adv-leads: lead intake for affordabledvgc.com.
  *
  * Receives the site's lead form POST (urlencoded or multipart), filters spam,
- * emails the lead to Nick via Resend, pushes an ntfy notification, and 303s the
- * visitor to the thank-you page. If Resend fails, the lead is forwarded to
+ * emails the lead to Nick via Resend, and 303s the visitor to the thank-you page. If Resend fails, the lead is forwarded to
  * FormSubmit so it is never dropped. See ../README.md.
  *
- * Secrets (env): RESEND_API_KEY, NTFY_TOPIC.
+ * Secrets (env): RESEND_API_KEY.
  */
 
 const SITE_HOSTS = ["www.affordabledvgc.com", "affordabledvgc.com", "affordabledvgc-site.onrender.com"];
@@ -26,7 +25,6 @@ const MAX_LINKS_IN_MESSAGE = 2; // 3+ links = link spam
 
 const RESEND_TIMEOUT_MS = 8000;
 const FALLBACK_TIMEOUT_MS = 6000;
-const NTFY_TIMEOUT_MS = 6000;
 
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[A-Za-z]{2,}$/;
 
@@ -93,9 +91,6 @@ export default {
       console.log("drop:", reason);
       return respond();
     }
-
-    // ntfy runs in the background; never blocks the redirect.
-    ctx.waitUntil(sendNtfy(env, lead).catch((err) => console.log("ntfy error:", String(err))));
 
     // Email: Resend first, FormSubmit if that fails. Errors are logged, never shown.
     try {
@@ -353,39 +348,4 @@ async function sendFormSubmit(lead, request) {
   });
   if (res.status >= 400) throw new Error(`FormSubmit ${res.status}`);
   console.log("FormSubmit fallback accepted:", res.status);
-}
-
-/* ---------------- push (ntfy) ---------------- */
-
-/** HTTP header values must be Latin-1; ntfy accepts RFC 2047 encoded words for anything else. */
-function headerValue(s) {
-  if (/^[\x20-\x7e]*$/.test(s)) return s;
-  const bytes = new TextEncoder().encode(s);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return `=?UTF-8?B?${btoa(bin)}?=`;
-}
-
-async function sendNtfy(env, lead) {
-  if (!env.NTFY_TOPIC) return;
-  const headers = {
-    Title: headerValue(`New lead: ${lead.name || "(no name)"}`.slice(0, 120)),
-    Priority: "high",
-    Tags: "telephone,house",
-  };
-  if (lead.phoneE164) {
-    headers.Click = `tel:${lead.phoneE164}`;
-    headers.Actions = `view, Call, tel:${lead.phoneE164}, clear=true`;
-  } else if (lead.emailValid) {
-    headers.Click = `mailto:${lead.email}`;
-  }
-  const body = [serviceText(lead), lead.town || "(no town)", displayPhone(lead) || lead.email].join(" - ");
-
-  const res = await fetch(`https://ntfy.sh/${encodeURIComponent(env.NTFY_TOPIC)}`, {
-    method: "POST",
-    headers,
-    body,
-    signal: AbortSignal.timeout(NTFY_TIMEOUT_MS),
-  });
-  if (!res.ok) throw new Error(`ntfy ${res.status}`);
 }
