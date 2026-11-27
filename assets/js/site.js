@@ -54,7 +54,7 @@
   document.addEventListener("click", function (e) {
     var link = e.target.closest("[data-town]");
     if (!link) return;
-    var field = document.querySelector("#quote input[name='town_zip']");
+    var field = document.querySelector('#quote input[name="Address/Town"]');
     if (field) field.value = link.getAttribute("data-town");
   });
 
@@ -117,12 +117,16 @@
 
   /* ---------- Lead form ---------- */
   window.addEventListener("pageshow", function () {
-    document.querySelectorAll('[data-lead-form] input[data-name="service"]').forEach(function (b) {
-      b.setAttribute("name", "service");
+    document.querySelectorAll('[data-lead-form] input[data-name="Service Needed"]').forEach(function (b) {
+      b.setAttribute("name", "Service Needed");
     });
   });
+  // "Page" tells Nick where a lead came from: page title (without the " | brand" suffix) and path.
+  var pageLabel = document.title.split(" | ")[0].trim() + " \u2014 " + window.location.pathname;
   document.querySelectorAll("[data-lead-form]").forEach(function (form) {
     var status = form.querySelector(".form-status");
+    var pageField = form.querySelector("[data-page-field]");
+    if (pageField) pageField.value = pageLabel;
     var phone = form.querySelector('input[type="tel"]');
 
     // Light (xxx) xxx-xxxx formatting as the visitor types.
@@ -201,24 +205,33 @@
       if (hp && hp.value) { e.preventDefault(); return; }
 
       // Valid: let the browser submit normally to the form's action (FormSubmit).
-      // Combine ticked services into one "service" field so every choice arrives,
-      // not just the last checkbox with that name.
-      var boxes = form.querySelectorAll('input[type="checkbox"][name="service"]');
+      // Combine ticked services into one "Service Needed" field so every choice arrives,
+      // not just the last checkbox with that name. It goes right after the checkbox group
+      // so the lead email keeps the on-page field order.
+      var boxes = form.querySelectorAll('input[type="checkbox"][name="Service Needed"]');
+      var services = [];
       if (boxes.length) {
-        var picked = [];
         boxes.forEach(function (b) {
-          if (b.checked) picked.push(b.value);
-          b.setAttribute("data-name", "service");
+          if (b.checked) services.push(b.value);
+          b.setAttribute("data-name", "Service Needed");
           b.removeAttribute("name");
         });
-        var combined = form.querySelector('input[type="hidden"][name="service"]');
+        var combined = form.querySelector('input[type="hidden"][name="Service Needed"]');
         if (!combined) {
           combined = document.createElement("input");
           combined.type = "hidden";
-          combined.name = "service";
-          form.appendChild(combined);
+          combined.name = "Service Needed";
+          var group = form.querySelector("[data-required-group]");
+          group.parentNode.insertBefore(combined, group.nextSibling);
         }
-        combined.value = picked.join(", ");
+        combined.value = services.join(", ");
+      }
+
+      // Subject line for the lead email; the static _subject in the HTML is the no-JS fallback.
+      var subject = form.querySelector('input[name="_subject"]');
+      var nameField = form.querySelector('input[name="Name"]');
+      if (subject && nameField) {
+        subject.value = "New Lead: " + nameField.value.trim() + " - " + (services.join(", ") || "General inquiry") + " (affordabledvgc.com)";
       }
     });
   });

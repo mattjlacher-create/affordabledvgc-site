@@ -596,9 +596,9 @@
         </div>
 
         <form class="lead-form" id="lead-form" action="https://formsubmit.co/affordabledvgc@gmail.com" method="post" novalidate data-lead-form>
-          <input type="hidden" name="_subject" value="New website lead - affordabledvgc.com (Gutter Services)">
+          <input type="hidden" name="_subject" value="New Lead - affordabledvgc.com">
           <input type="hidden" name="_next" value="https://www.affordabledvgc.com/thank-you/">
-          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_template" value="box">
           <input type="hidden" name="_captcha" value="false">
           <h3 class="form-title">Request Your Free Quote</h3>
           <p class="form-intro">It&rsquo;s fast and easy. Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
@@ -611,38 +611,40 @@
           <div class="form-grid">
             <div class="field">
               <label for="lf-name">Name <span aria-hidden="true">*</span></label>
-              <input type="text" id="lf-name" name="name" autocomplete="name" required>
+              <input type="text" id="lf-name" name="Name" autocomplete="name" required>
             </div>
             <div class="field">
               <label for="lf-phone">Phone <span aria-hidden="true">*</span></label>
-              <input type="tel" id="lf-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(732) 555-0123" required>
+              <input type="tel" id="lf-phone" name="Phone" autocomplete="tel" inputmode="tel" placeholder="(732) 555-0123" required>
             </div>
             <div class="field field-full">
               <label for="lf-email">Email</label>
               <input type="email" id="lf-email" name="email" autocomplete="email" placeholder="you@example.com">
             </div>
 
+            <div class="field field-full">
+              <label for="lf-town">Town or ZIP <span aria-hidden="true">*</span></label>
+              <input type="text" id="lf-town" name="Address/Town" autocomplete="postal-code" placeholder="e.g. Toms River or 08753" required>
+            </div>
+
             <fieldset class="field field-full service-picker" data-required-group>
               <legend>What do you need? <span aria-hidden="true">*</span> <span class="legend-hint">Tap all that apply</span></legend>
               <div class="service-options">
-                <label class="service-option"><input type="checkbox" name="service" value="Dryer Vent Cleaning"><span>Dryer Vent Cleaning</span></label>
-                <label class="service-option"><input type="checkbox" name="service" value="Dryer Vent Repair / Install / Re-Route"><span>Dryer Vent Repair / Install</span></label>
-                <label class="service-option"><input type="checkbox" name="service" value="Bird Nest Removal"><span>Bird Nest Removal</span></label>
-                <label class="service-option"><input type="checkbox" name="service" value="Gutter Cleaning"><span>Gutter Cleaning</span></label>
-                <label class="service-option"><input type="checkbox" name="service" value="Gutter Install / Repair"><span>Gutter Install / Repair</span></label>
-                <label class="service-option"><input type="checkbox" name="service" value="Gutter Guards"><span>Gutter Guards</span></label>
+                <label class="service-option"><input type="checkbox" name="Service Needed" value="Dryer Vent Cleaning"><span>Dryer Vent Cleaning</span></label>
+                <label class="service-option"><input type="checkbox" name="Service Needed" value="Dryer Vent Repair / Install / Re-Route"><span>Dryer Vent Repair / Install</span></label>
+                <label class="service-option"><input type="checkbox" name="Service Needed" value="Bird Nest Removal"><span>Bird Nest Removal</span></label>
+                <label class="service-option"><input type="checkbox" name="Service Needed" value="Gutter Cleaning"><span>Gutter Cleaning</span></label>
+                <label class="service-option"><input type="checkbox" name="Service Needed" value="Gutter Install / Repair"><span>Gutter Install / Repair</span></label>
+                <label class="service-option"><input type="checkbox" name="Service Needed" value="Gutter Guards"><span>Gutter Guards</span></label>
               </div>
             </fieldset>
 
             <div class="field field-full">
-              <label for="lf-town">Town or ZIP <span aria-hidden="true">*</span></label>
-              <input type="text" id="lf-town" name="town_zip" autocomplete="postal-code" placeholder="e.g. Toms River or 08753" required>
-            </div>
-            <div class="field field-full">
               <label for="lf-message">Message</label>
-              <textarea id="lf-message" name="message" rows="4" placeholder="Anything else we should know?"></textarea>
+              <textarea id="lf-message" name="Message" rows="4" placeholder="Anything else we should know?"></textarea>
             </div>
           </div>
+          <input type="hidden" name="Page" value="/gutter-cleaning/" data-page-field>
 
           <button class="btn btn-primary btn-block btn-lg" type="submit">Get My Free Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p class="form-note">No obligation. We only use your information to respond to your request.</p>
