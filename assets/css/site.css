@@ -838,3 +838,20 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .next-steps p { margin: 0; color: var(--text-muted); }
 .info-aside h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
 .info-aside .link-grid { grid-template-columns: 1fr; margin-top: 14px; }
+
+/* ---------- Town pages ---------- */
+.town-services { list-style: none; display: grid; gap: 16px; padding: 0; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.town-service { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--orange); border-radius: var(--radius); padding: 22px; }
+.town-service h3 { font-size: 1.3rem; margin: 0 0 .35em; }
+.town-service p { margin: 0; color: var(--text-muted); }
+.chip-list a { color: inherit; text-decoration: none; }
+.chip-list li:has(> a) { padding: 0; }
+.chip-list li > a { display: block; padding: 6px 12px; border-radius: var(--radius-pill); }
+.chip-list li > a:hover { color: var(--burnt); }
+.chip-list li:has(> a):hover { border-color: var(--orange); }
+.town-list span {
+  display: flex; align-items: center; padding: 9px 12px; border-radius: var(--radius-sm);
+  background: transparent; border: 1px dashed var(--line); font-weight: 600; font-size: .92rem; line-height: 1.25; color: var(--text-muted);
+}
+.popular-towns .county { background: #fff; }
+.town-card h3 a { color: inherit; text-decoration: none; } .town-card h3 a:hover { color: var(--orange); }
