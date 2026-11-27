@@ -31,16 +31,20 @@
   <link rel="preload" as="image" href="/assets/img/web/Installing-gutter-covers_d1450_1-1087.webp" imagesrcset="/assets/img/web/Installing-gutter-covers_d1450_1-480.webp 480w, /assets/img/web/Installing-gutter-covers_d1450_1-640.webp 640w, /assets/img/web/Installing-gutter-covers_d1450_1-825.webp 825w, /assets/img/web/Installing-gutter-covers_d1450_1-960.webp 960w, /assets/img/web/Installing-gutter-covers_d1450_1-1087.webp 1087w" imagesizes="(max-width: 899px) 100vw, 73vw" fetchpriority="high">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
+  <!-- NAP DECISION PENDING: Google Business Profile, Yelp, Nextdoor and Yext list the business as
+       "Affordable Dryer Vent & Gutter Cleaning" with a Toms River street address. Visible branding and the
+       JSON-LD name stay as-is until the owner decides; no streetAddress until told. -->
+  <!-- TODO(sameAs): add "sameAs": [Google Business Profile URL, Yelp URL, Facebook URL] once the owner supplies the real profile links. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": "https://www.affordabledvgc.com/#business",
     "name": "Affordable Dryer Vent & Gutter Specialists",
     "alternateName": "Affordable Dryer Vent & Gutter Cleaning",
     "url": "https://www.affordabledvgc.com/",
     "logo": "https://www.affordabledvgc.com/assets/img/logo.jpg",
-    "image": "https://www.affordabledvgc.com/assets/img/van-new-wrap-home-hero.jpg",
+    "image": "https://www.affordabledvgc.com/assets/img/social-share-1200x630.jpg",
     "telephone": "+1-732-966-6914",
     "email": "affordabledvgc@gmail.com",
     "description": "Family-owned dryer vent cleaning, dryer vent installs, re-routes and repairs, bird nest removal, gutter cleaning, gutter installation and gutter guards in Ocean and Monmouth County, NJ.",
@@ -50,27 +54,99 @@
       "addressCountry": "US"
     },
     "areaServed": [
-      {
-        "@type": "AdministrativeArea",
-        "name": "Ocean County, NJ"
-      },
-      {
-        "@type": "AdministrativeArea",
-        "name": "Monmouth County, NJ"
-      }
+      {"@type": "AdministrativeArea", "name": "Ocean County, NJ"},
+      {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"},
+      {"@type": "City", "name": "Toms River", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Brick", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Jackson", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Lakewood", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Berkeley Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Manchester Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Lacey Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Stafford Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Barnegat", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Point Pleasant", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Howell", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Freehold Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Middletown", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Manalapan", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Marlboro", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Wall", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Little Egg Harbor", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Tinton Falls", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Long Branch", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Neptune Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Hazlet", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Aberdeen", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Holmdel", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Colts Neck", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Freehold Borough", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Red Bank", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Manasquan", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Brielle", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Beachwood", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "South Toms River", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Point Pleasant Beach", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Eatontown", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Asbury Park", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Plumsted", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Millstone Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Ocean Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Keansburg", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Matawan", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Ocean Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "West Long Branch", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Rumson", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Upper Freehold", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Keyport", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Fair Haven", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Oceanport", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Little Silver", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Belmar", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Union Beach", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Spring Lake Heights", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Neptune City", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Highlands", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Atlantic Highlands", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Bradley Beach", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Shrewsbury Borough", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Tuckerton", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Monmouth Beach", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Long Beach Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Spring Lake", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Lakehurst", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Seaside Heights", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Englishtown", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Pine Beach", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Avon-by-the-Sea", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Ocean Gate", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Sea Girt", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Lavallette", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Allentown", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Eagleswood", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Lake Como", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Island Heights", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Farmingdale", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Sea Bright", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Seaside Park", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Surf City", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Ship Bottom", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Shrewsbury Township", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Beach Haven", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Bay Head", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Deal", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Interlaken", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Roosevelt", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Barnegat Light", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Allenhurst", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}},
+      {"@type": "City", "name": "Harvey Cedars", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Mantoloking", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ocean County, NJ"}},
+      {"@type": "City", "name": "Loch Arbour", "containedInPlace": {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}}
     ],
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "opens": "08:00",
         "closes": "20:00"
       }
@@ -80,14 +156,39 @@
       "credentialCategory": "CSIA Certified Dryer Exhaust Technician"
     },
     "identifier": "NJ LIC# 13VH1031470",
-    "knowsAbout": [
-      "Dryer vent cleaning",
-      "Dryer vent installation",
-      "Dryer vent re-routes",
-      "Bird nest removal",
-      "Gutter cleaning",
-      "Gutter installation",
-      "Gutter guards"
+    "knowsAbout": ["Dryer vent cleaning", "Dryer vent installation", "Dryer vent re-routes", "Bird nest removal", "Gutter cleaning", "Gutter installation", "Gutter guards"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Gutter guards",
+        "serviceType": "Gutter guard installation",
+        "provider": {
+          "@id": "https://www.affordabledvgc.com/#business"
+        },
+        "areaServed": [
+          {"@type": "AdministrativeArea", "name": "Ocean County, NJ"},
+          {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}
+        ],
+        "url": "https://www.affordabledvgc.com/gutter-products/"
+      },
+      {
+        "@type": "Service",
+        "name": "Seamless gutters",
+        "serviceType": "Seamless gutter installation",
+        "provider": {
+          "@id": "https://www.affordabledvgc.com/#business"
+        },
+        "areaServed": [
+          {"@type": "AdministrativeArea", "name": "Ocean County, NJ"},
+          {"@type": "AdministrativeArea", "name": "Monmouth County, NJ"}
+        ],
+        "url": "https://www.affordabledvgc.com/gutter-products/"
+      }
     ]
   }
   </script>
