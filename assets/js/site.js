@@ -29,6 +29,13 @@
     });
   }
 
+  /* ---------- GA4: call / text click events ---------- */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]');
+    if (!link || typeof window.gtag !== "function") return;
+    window.gtag("event", link.getAttribute("href").indexOf("tel:") === 0 ? "click_to_call" : "click_to_text");
+  });
+
   /* ---------- Current year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
