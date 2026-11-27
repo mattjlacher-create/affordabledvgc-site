@@ -36,10 +36,72 @@ No `render.yaml` / Blueprint: the owner sets these under the static site's **Hea
 | `/*` | `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
 After changing a file under `/assets/` that browsers may have cached, rename it (or add a `?v=` query) so visitors don't get the old copy for 30 days.
 
+## Products
+- Nick no longer sells Micro Guard (confirmed 2026-11-27). Don't mention it anywhere, including "we used to sell" lines.
+- He sells and installs ProFlo and HydroFlo. Nothing else is known about them yet: no specs, materials, category or benefits, so don't invent any and don't add them to service lists or schema.
+
 ## Town pages (Part D)
-- Live: 15 Phase 1 pages at `/service-areas/<slug>/` (Toms River, Brick, Jackson, Lakewood, Berkeley, Manchester, Lacey, Stafford/Manahawkin, Barnegat, Point Pleasant, Howell, Freehold Township, Middletown, Manalapan, Marlboro). Phase 2/3 towns appear as plain text in the `/service-areas/` directory until built; link them there, in nearby-town chips and in sitemap.xml when they go live.
-- Each page: unique hand-written copy (no swapped-name templates, no invented jobs, reviews or stats), BreadcrumbList + Service + FAQPage JSON-LD (FAQ schema text must equal the visible text), the shared LocalBusiness block (same `@id`), and a `<!-- NICK: ... -->` placeholder for real local photos/reviews.
+Scope: only Ocean County (33 municipalities) and Monmouth County (53) = 86. Never add towns outside them or imply "surrounding areas" beyond the two counties. Every one of the 86 gets a page eventually.
+- **Phase 1 (15, live)** at `/service-areas/<slug>/`: Toms River, Brick, Jackson, Lakewood, Berkeley, Manchester, Lacey, Stafford/Manahawkin, Barnegat, Point Pleasant, Howell, Freehold Township, Middletown, Manalapan, Marlboro.
+- **Batch 2 (20, live 2026-11-27)**: `long-branch-nj`, `neptune-township-nj` (not Neptune City), `ocean-township-monmouth-county-nj` (Oakhurst/Wanamassa), `wall-nj`, `little-egg-harbor-nj`, `hazlet-nj`, `aberdeen-nj`, `tinton-falls-nj`, `holmdel-nj`, `asbury-park-nj`, `eatontown-nj`, `red-bank-nj`, `freehold-nj` (Freehold Borough; cross-linked with Freehold Township), `beachwood-nj`, `millstone-township-nj`, `colts-neck-nj`, `keansburg-nj`, `matawan-nj`, `ocean-township-ocean-county-nj` (Waretown), `west-long-branch-nj` (cross-linked with Long Branch). The two Ocean Township pages link to each other and say which county they cover.
+- Towns without a page appear as plain text in the `/service-areas/` directory (and the homepage teaser). Nearby-town chips for them point to the `/service-areas/` hub, never to an invented slug. When a page goes live: link it in the hub directory, swap any hub-pointing chips on neighboring pages to the real slug, and add it to sitemap.xml and llms.txt "Town pages".
+- Each page: unique hand-written copy (no swapped-name templates, no invented jobs, reviews or stats), ~800–950 words in `<main>`, built on the `/service-areas/toms-river-nj/` layout. BreadcrumbList + Service (town in `areaServed` with `containedInPlace` county) + FAQPage JSON-LD (FAQ schema text must equal the visible text), the shared LocalBusiness block (same `@id`, keep the full 86-town `areaServed` and the real hours), a lead form posting to `LEAD_FORM_ENDPOINT` with `Page` set to the page path, and a `<!-- NICK: ... -->` placeholder for real local photos/reviews.
 - Fonts are self-hosted in `/assets/fonts/` with metric-matched fallback faces in site.css; keep the inline `no-js`→`js` script in `<head>` (it prevents the mobile-nav layout shift).
+
+### Remaining backlog (51), in 2020 Census population order
+| Town | County | Type | 2020 pop | Slug | Notes |
+|---|---|---|---|---|---|
+| Plumsted Township | Ocean | Township | 8,072 | `/service-areas/plumsted-nj/` | New Egypt, Archertown, Brindletown |
+| Rumson | Monmouth | Borough | 7,343 | `/service-areas/rumson-nj/` |  |
+| Upper Freehold Township | Monmouth | Township | 7,273 | `/service-areas/upper-freehold-township-nj/` |  |
+| Keyport | Monmouth | Borough | 7,204 | `/service-areas/keyport-nj/` |  |
+| Fair Haven | Monmouth | Borough | 6,269 | `/service-areas/fair-haven-nj/` |  |
+| Oceanport | Monmouth | Borough | 6,150 | `/service-areas/oceanport-nj/` |  |
+| Little Silver | Monmouth | Borough | 6,131 | `/service-areas/little-silver-nj/` |  |
+| Manasquan | Monmouth | Borough | 5,938 | `/service-areas/manasquan-nj/` |  |
+| Belmar | Monmouth | Borough | 5,907 | `/service-areas/belmar-nj/` |  |
+| Union Beach | Monmouth | Borough | 5,723 | `/service-areas/union-beach-nj/` |  |
+| Brielle | Monmouth | Borough | 4,982 | `/service-areas/brielle-nj/` |  |
+| Spring Lake Heights | Monmouth | Borough | 4,890 | `/service-areas/spring-lake-heights-nj/` |  |
+| Point Pleasant Beach | Ocean | Borough | 4,766 | `/service-areas/point-pleasant-beach-nj/` | separate from live Point Pleasant Borough |
+| Neptune City | Monmouth | Borough | 4,626 | `/service-areas/neptune-city-nj/` | separate from Neptune Township |
+| Highlands | Monmouth | Borough | 4,621 | `/service-areas/highlands-nj/` |  |
+| Atlantic Highlands | Monmouth | Borough | 4,414 | `/service-areas/atlantic-highlands-nj/` |  |
+| Bradley Beach | Monmouth | Borough | 4,282 | `/service-areas/bradley-beach-nj/` |  |
+| Shrewsbury Borough | Monmouth | Borough | 3,809 | `/service-areas/shrewsbury-nj/` |  |
+| South Toms River | Ocean | Borough | 3,643 | `/service-areas/south-toms-river-nj/` |  |
+| Tuckerton | Ocean | Borough | 3,577 | `/service-areas/tuckerton-nj/` |  |
+| Monmouth Beach | Monmouth | Borough | 3,174 | `/service-areas/monmouth-beach-nj/` |  |
+| Long Beach Township | Ocean | Township | 3,153 | `/service-areas/long-beach-township-nj/` | Loveladies, High Bar Harbor, North Beach Haven |
+| Spring Lake | Monmouth | Borough | 2,789 | `/service-areas/spring-lake-nj/` |  |
+| Lakehurst | Ocean | Borough | 2,636 | `/service-areas/lakehurst-nj/` |  |
+| Seaside Heights | Ocean | Borough | 2,440 | `/service-areas/seaside-heights-nj/` |  |
+| Englishtown | Monmouth | Borough | 2,346 | `/service-areas/englishtown-nj/` |  |
+| Pine Beach | Ocean | Borough | 2,139 | `/service-areas/pine-beach-nj/` |  |
+| Avon-by-the-Sea | Monmouth | Borough | 1,933 | `/service-areas/avon-by-the-sea-nj/` |  |
+| Ocean Gate | Ocean | Borough | 1,932 | `/service-areas/ocean-gate-nj/` |  |
+| Sea Girt | Monmouth | Borough | 1,866 | `/service-areas/sea-girt-nj/` |  |
+| Lavallette | Ocean | Borough | 1,787 | `/service-areas/lavallette-nj/` |  |
+| Allentown | Monmouth | Borough | 1,734 | `/service-areas/allentown-nj/` |  |
+| Eagleswood Township | Ocean | Township | 1,722 | `/service-areas/eagleswood-nj/` | West Creek |
+| Lake Como | Monmouth | Borough | 1,697 | `/service-areas/lake-como-nj/` |  |
+| Island Heights | Ocean | Borough | 1,650 | `/service-areas/island-heights-nj/` |  |
+| Farmingdale | Monmouth | Borough | 1,504 | `/service-areas/farmingdale-nj/` |  |
+| Sea Bright | Monmouth | Borough | 1,449 | `/service-areas/sea-bright-nj/` |  |
+| Seaside Park | Ocean | Borough | 1,436 | `/service-areas/seaside-park-nj/` |  |
+| Surf City | Ocean | Borough | 1,243 | `/service-areas/surf-city-nj/` |  |
+| Ship Bottom | Ocean | Borough | 1,098 | `/service-areas/ship-bottom-nj/` |  |
+| Shrewsbury Township | Monmouth | Township | 1,076 | `/service-areas/shrewsbury-township-nj/` | separate from Shrewsbury Borough |
+| Beach Haven | Ocean | Borough | 1,027 | `/service-areas/beach-haven-nj/` |  |
+| Bay Head | Ocean | Borough | 930 | `/service-areas/bay-head-nj/` |  |
+| Deal | Monmouth | Borough | 900 | `/service-areas/deal-nj/` |  |
+| Interlaken | Monmouth | Borough | 828 | `/service-areas/interlaken-nj/` |  |
+| Roosevelt | Monmouth | Borough | 808 | `/service-areas/roosevelt-nj/` |  |
+| Barnegat Light | Ocean | Borough | 640 | `/service-areas/barnegat-light-nj/` |  |
+| Allenhurst | Monmouth | Borough | 472 | `/service-areas/allenhurst-nj/` |  |
+| Harvey Cedars | Ocean | Borough | 391 | `/service-areas/harvey-cedars-nj/` |  |
+| Mantoloking | Ocean | Borough | 331 | `/service-areas/mantoloking-nj/` |  |
+| Loch Arbour | Monmouth | Village | 194 | `/service-areas/loch-arbour-nj/` |  |
 
 ## Lead form endpoint
 `LEAD_FORM_ENDPOINT = https://adv-leads.mattjlacher.workers.dev/`
