@@ -4,6 +4,23 @@
    Every page reuses this file. Mobile-first.
    ========================================================================== */
 
+/* ---------- Fonts (self-hosted, latin subset) ----------
+   Barlow Semi Condensed 800/900 (headings) and Inter 400/500/600/700 (body), SIL OFL.
+   The *Fallback faces are local fonts resized to match the web fonts' metrics,
+   so swapping in the web font doesn't re-wrap text (CLS). */
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/barlow-semi-condensed-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 900; font-display: swap; src: url("/assets/fonts/barlow-semi-condensed-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/inter-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/inter-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/inter-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/inter-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed Fallback"; font-weight: 700 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 83.53%; ascent-override: 119.72%; descent-override: 23.94%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Semi Condensed Fallback Roboto"; font-weight: 700 900; src: local("Roboto Black"), local("Roboto-Black"), local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 88.95%; ascent-override: 112.42%; descent-override: 22.48%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 100 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"); size-adjust: 107.31%; ascent-override: 90.28%; descent-override: 22.48%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 107.31%; ascent-override: 90.28%; descent-override: 22.48%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback Roboto"; font-weight: 100 500; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 107.39%; ascent-override: 90.21%; descent-override: 22.46%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback Roboto"; font-weight: 600 900; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 107.39%; ascent-override: 90.21%; descent-override: 22.46%; line-gap-override: 0%; }
+
 /* ---------- Tokens ---------- */
 :root {
   --orange: #f89828;          /* logo flame */
@@ -26,8 +43,8 @@
   --muted-on-dark: #b9b9c0;
   --line: #e2e0dc;
 
-  --font-head: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: "Barlow Semi Condensed", "Barlow Semi Condensed Fallback", "Barlow Semi Condensed Fallback Roboto", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Inter", "Inter Fallback", "Inter Fallback Roboto", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --radius: 14px;
   --radius-sm: 10px;
