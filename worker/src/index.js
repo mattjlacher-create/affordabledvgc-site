@@ -2,10 +2,17 @@
  * adv-leads: lead intake for affordabledvgc.com.
  *
  * Receives the site's lead form POST (urlencoded or multipart), filters spam,
- * emails the lead to Nick via Resend, and 303s the visitor to the thank-you page. If Resend fails, the lead is forwarded to
+ * verifies the Cloudflare Turnstile token, emails the lead to Nick via Resend, and
+ * 303s the visitor to the thank-you page. If Resend fails, the lead is forwarded to
  * FormSubmit so it is never dropped. See ../README.md.
  *
- * Secrets (env): RESEND_API_KEY.
+ * Turnstile: token from `cf-turnstile-response`, checked with siteverify.
+ *   - TURNSTILE_SECRET unset (local wrangler dev): check skipped, logged.
+ *   - Token missing/empty/too long, success !== true, wrong action or hostname: dropped.
+ *   - siteverify unreachable / non-2xx / non-JSON: fail open (lead is sent, error logged).
+ * A non-empty Message with no Latin letters at all is dropped as spam.
+ *
+ * Secrets (env): RESEND_API_KEY, TURNSTILE_SECRET.
  */
 
 const SITE_HOSTS = ["www.affordabledvgc.com", "affordabledvgc.com", "affordabledvgc-site.onrender.com"];
@@ -24,6 +31,11 @@ const MAX_BODY_BYTES = 100 * 1024;
 const MAX_LINKS_IN_MESSAGE = 2; // 3+ links = link spam
 
 const RESEND_TIMEOUT_MS = 8000;
+const TURNSTILE_TIMEOUT_MS = 8000;
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const TURNSTILE_ACTION = "lead";
+const TURNSTILE_HOSTS = ["affordabledvgc.com", "www.affordabledvgc.com"];
+const MAX_TOKEN_LEN = 2048;
 const FALLBACK_TIMEOUT_MS = 6000;
 
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[A-Za-z]{2,}$/;
@@ -89,6 +101,13 @@ export default {
     const reason = spamReason(form, lead);
     if (reason) {
       console.log("drop:", reason);
+      return respond();
+    }
+
+    // Turnstile last, so obvious spam never costs a siteverify call. Never emails on failure.
+    const tsReason = await turnstileReason(env, form, request, devMode);
+    if (tsReason) {
+      console.log("drop:", tsReason);
       return respond();
     }
 
@@ -239,6 +258,58 @@ function spamReason(form, lead) {
   if (!lead.phoneE164 && !lead.emailValid) return "no phone or email";
   if (countLinks(lead.message) > MAX_LINKS_IN_MESSAGE) return "link spam";
   if (countLinks(lead.name) > 0 || countLinks(lead.town) > 0) return "link in name/town";
+  // Message is optional; a non-empty one written with no Latin letters at all is spam here.
+  if (lead.message && !/[A-Za-z]/.test(lead.message)) return "no latin letters";
+  return "";
+}
+
+/* ---------------- Cloudflare Turnstile ---------------- */
+
+/** Returns a drop reason, or "" to let the lead through. */
+async function turnstileReason(env, form, request, devMode) {
+  const secret = typeof env.TURNSTILE_SECRET === "string" ? env.TURNSTILE_SECRET.trim() : "";
+  if (!secret) {
+    console.log("turnstile: TURNSTILE_SECRET not set, check skipped");
+    return "";
+  }
+
+  const raw = form.get("cf-turnstile-response");
+  const token = typeof raw === "string" ? raw.trim() : "";
+  if (!token || token.length > MAX_TOKEN_LEN) return "turnstile missing/invalid token";
+
+  const body = new URLSearchParams();
+  body.set("secret", secret);
+  body.set("response", token);
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) body.set("remoteip", ip);
+
+  let data;
+  try {
+    const res = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+      signal: AbortSignal.timeout(TURNSTILE_TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`siteverify HTTP ${res.status}`);
+    data = await res.json();
+    if (!data || typeof data !== "object") throw new Error("siteverify: not a JSON object");
+  } catch (err) {
+    // Fail open: don't lose a real customer because Cloudflare was briefly unreachable.
+    console.log("turnstile: siteverify error, failing open:", String(err));
+    return "";
+  }
+
+  if (data.success !== true) {
+    return "turnstile failed " + JSON.stringify(data["error-codes"] || []);
+  }
+  if (data.action && data.action !== TURNSTILE_ACTION) return "turnstile action " + String(data.action).slice(0, 50);
+  if (data.hostname) {
+    const h = String(data.hostname).toLowerCase();
+    if (!TURNSTILE_HOSTS.includes(h) && !(devMode && DEV_HOSTS.includes(h))) {
+      return "turnstile hostname " + h.slice(0, 100);
+    }
+  }
   return "";
 }
 

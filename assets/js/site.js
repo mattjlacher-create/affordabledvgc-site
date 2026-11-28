@@ -237,6 +237,37 @@
       if (subject && nameField) {
         subject.value = "New Lead: " + nameField.value.trim() + " - " + (services.join(", ") || "General inquiry") + " (affordabledvgc.com)";
       }
+
+      // Cloudflare Turnstile (invisible): the Worker drops posts without a token, so if the
+      // token isn't ready yet, wait a few seconds for it, then submit natively either way.
+      if (form.querySelector(".cf-turnstile") && !form._tsWaiting) {
+        var token = function () {
+          var t = form.querySelector('input[name="cf-turnstile-response"]');
+          return t && t.value;
+        };
+        if (!token()) {
+          e.preventDefault();
+          form._tsWaiting = true;
+          var btn = form.querySelector('button[type="submit"]');
+          if (btn) btn.disabled = true;
+          if (status) status.textContent = "One moment…";
+          var waited = 0;
+          var timer = setInterval(function () {
+            waited += 250;
+            if (token() || waited >= 8000) {
+              clearInterval(timer);
+              HTMLFormElement.prototype.submit.call(form); // native POST; doesn't re-fire this handler
+            }
+          }, 250);
+        }
+      }
+    });
+    // Back button (bfcache) after a submit: make the form usable again.
+    window.addEventListener("pageshow", function () {
+      form._tsWaiting = false;
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = false;
+      if (status && status.textContent === "One moment…") status.textContent = "";
     });
   });
 })();

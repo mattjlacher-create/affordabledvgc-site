@@ -2,6 +2,7 @@
 # Production URL: https://adv-leads.mattjlacher.workers.dev/
 # Secrets (set with `npx wrangler secret put …`, never in this file or git):
 #   RESEND_API_KEY
+#   TURNSTILE_SECRET  (Cloudflare Turnstile widget "affordabledvgc-leads")
 name = "adv-leads"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
